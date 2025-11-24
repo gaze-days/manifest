@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Landscape 1</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.7.0/lib/p5.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; background: black; }
+    .overlay-text {
+      position: fixed;
+      top: 40px;
+      left: 40px;
+      width: 40%;
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+      line-height: 1.5;
+      color: rgb(0,255,0);
+      white-space: pre-wrap;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+<div class="overlay-text">
+В эпоху цифрового шума, когда каждый стремиться сказать громко,
+хочется провозгласить смирение, к счастью победившей,
+функциональности искусства. Укрепить верность этой парадигме можно
+тремя правилами:
+
+1. Слово, звук, визуализация кода – материя, которая не знает, чем станет.
+2. Пространство, в чем бы оно не было исполнено.
+3. Целеполагание – архитектура концепции.
+</div>
+<script>
+let cols, rows;
+let scl = 20;
+let w = 1200;
+let h = 800;
+let terrain = [];
+function setup() {
+  createCanvas(1920, 1080, WEBGL);
+  cols = w / scl;
+  rows = h / scl;
+  for (let x = 0; x < cols; x++) {
+    terrain[x] = [];
+    for (let y = 0; y < rows; y++) terrain[x][y] = 0;
+  }
+}
+let flying = 0;
+function draw() {
+  flying -= 0.05;
+  let yoff = flying;
+  for (let y = 0; y < rows; y++) {
+    let xoff = 0;
+    for (let x = 0; x < cols; x++) {
+      terrain[x][y] = map(noise(xoff, yoff), 0, 1, -100, 100);
+      xoff += 0.1;
+    }
+    yoff += 0.1;
+  }
+  background(0);
+  stroke(0, 255, 255);
+  noFill();
+  rotateX(PI / 3);
+  translate(-w / 2, -h / 2 + 50);
+  for (let y = 0; y < rows - 1; y++) {
+    beginShape(TRIANGLE_STRIP);
+    for (let x = 0; x < cols; x++) {
+      stroke(0, 255, 0);
+      vertex(x * scl, y * scl, terrain[x][y]);
+      vertex(x * scl, (y + 1) * scl, terrain[x][y + 1]);
+    }
+    endShape();
+  }
+}
+</script>
+</body>
+</html>
